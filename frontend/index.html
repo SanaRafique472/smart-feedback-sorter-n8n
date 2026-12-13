@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Feedback Sorter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Smart Feedback Sorter</h1>
+    <p>Tell us what you think. Our AI reads it, tags it and routes it to the right person.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Your feedback</h2>
+      <form id="feedback-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+          <span class="field-error" data-for="name"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required>
+          <span class="field-error" data-for="email"></span>
+        </div>
+        <div class="field">
+          <label for="message">Feedback message</label>
+          <textarea id="message" name="message" rows="6" maxlength="2000" placeholder="What worked, what broke, what would you like to see?" required></textarea>
+          <span class="counter"><span id="count">0</span>/2000</span>
+          <span class="field-error" data-for="message"></span>
+        </div>
+        <button id="submit-btn" type="submit">
+          <span class="btn-label">Submit Feedback</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="result-title" aria-live="polite">
+      <h2 id="result-title">AI analysis</h2>
+
+      <div id="empty" class="state">
+        <p>Your analysis will show up here after you submit feedback.</p>
+      </div>
+
+      <div id="loading" class="state" hidden>
+        <div class="skeleton w60"></div><div class="skeleton w90"></div><div class="skeleton w75"></div>
+        <p>Analyzing your feedback…</p>
+      </div>
+
+      <div id="error" class="error-box" role="alert" hidden>
+        <strong id="error-title"></strong>
+        <p id="error-text"></p>
+      </div>
+
+      <div id="result" hidden>
+        <div id="urgency-band" class="band"><span id="urgency-band-text"></span></div>
+        <dl class="facts">
+          <div><dt>Sentiment</dt><dd><span id="sentiment" class="badge"></span></dd></div>
+          <div><dt>Category</dt><dd><span id="category" class="badge"></span></dd></div>
+          <div><dt>Urgency</dt><dd><span id="urgency" class="badge"></span></dd></div>
+        </dl>
+        <h3>Summary</h3>
+        <p id="summary" class="summary"></p>
+        <details>
+          <summary>Raw JSON from n8n</summary>
+          <pre id="raw"></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
